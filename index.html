@@ -1,0 +1,97 @@
+<!-- 1763377827842 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="./patch/_cloner-v3-35.js"></script>
+<script src="./patch/_cloner-monitor-v1-8.js?/gamedistribution=dressupgames/bff-witchy-transformation/"></script>
+<script src="./patch/gamedistribution/_cloner.js"></script>
+
+    <meta http-equiv="cache-control" content="max-age=2678400" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+    <title>Bff Witchy Transformation</title>
+    <script type="text/javascript" src="vendor/phaser.min.js"></script>
+    <script>
+        var soundcheck = false
+        var soundstart = 0
+        window["GD_OPTIONS"] = {
+            "gameId": "1472e4824df5421a9a29d6e2c48d628c",
+            "onEvent": function(event) {
+                switch (event.name) {
+                    case "SDK_GAME_START":
+                        game.paused = false;
+                        if (soundcheck) {
+                            soundstart=0
+                            if (!isMuted) {
+                                music.resume()
+                                soundmute.frame = 0;
+                            } else {
+                                music.pause()
+                                soundmute.frame = 1;
+                            }
+                        }
+
+                        break;
+                    case "SDK_GAME_PAUSE":
+                        if (soundcheck) {
+                            soundstart=1
+                            game.paused = true;
+                            if (!isMuted) {
+                                soundcheck = true
+                                music.pause()
+                                soundmute.frame = 1;
+                            }
+                        }
+                        break;
+                    case "SDK_GDPR_TRACKING":
+                        // this event is triggered when your user doesn't want to be tracked
+                        break;
+                    case "SDK_GDPR_TARGETING":
+                        // this event is triggered when your user doesn't want personalised targeting of ads and such
+                        break;
+                    case "SDK_REWARDED_WATCH_COMPLETE":
+                        console.log('completed')
+                        if (pageNo == 4) {
+                            adcheck1 = 1
+                        }
+
+
+
+                        console.log(adcheck)
+
+                }
+            },
+        };
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = './patch/gamedistribution/main.min.js?https://html5.api.gamedistribution.com/main.min.js';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'gamedistribution-jssdk'));
+    </script>
+    <script src="plugins/phaser-capture.js"></script>
+    <script src="plugins/canvasimagesaver.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #theGame {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <div class="theGame">
+        <script src="game.js"></script>
+        <script src="app.js"></script>
+    </div>
+</body></html>
